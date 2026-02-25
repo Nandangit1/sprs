@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Sign Up - Smart Pill Reminder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="card auth-card">
+      <h1>Create Account</h1>
+
+      <label>Username</label>
+      <input id="signupUser" placeholder="Choose username">
+
+      <label>Password</label>
+      <input id="signupPass" type="password" placeholder="Choose password">
+
+      <label>Security question (for reset)</label>
+      <input id="signupQuestion" placeholder="e.g. Your favorite place?">
+
+      <label>Answer</label>
+      <input id="signupAnswer" placeholder="Answer">
+
+      <button onclick="signUp()">Sign Up</button>
+
+      <div class="small-links">
+        <a href="login.html">Already have an account? Login</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

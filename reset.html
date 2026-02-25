@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Reset Password</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadSecurityQuestion()">
+  <div class="auth-page">
+    <div class="card auth-card">
+      <h1>Reset Password</h1>
+
+      <p id="securityQuestion" class="muted"></p>
+      <label>Answer</label>
+      <input id="resetAnswer" placeholder="Answer">
+
+      <label>New Password</label>
+      <input id="newPass" type="password" placeholder="New password">
+
+      <button onclick="resetPassword()">Reset Password</button>
+
+      <div class="small-links">
+        <a href="login.html">Back to Login</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

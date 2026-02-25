@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Profile - Smart Pill Reminder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="applySavedTheme(); loadProfile();">
+  <div class="navbar">
+    <div class="brand">💊 Smart Pill</div>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+      <button class="plain-btn" onclick="gotoDashboard()">Dashboard</button>
+      <button class="plain-btn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2>User Profile</h2>
+    <label>Full name</label>
+    <input id="name" placeholder="Your name">
+
+    <label>Email</label>
+    <input id="email" placeholder="you@example.com">
+
+    <label>Age</label>
+    <input id="age" type="number">
+
+    <label>Medical conditions / notes</label>
+    <textarea id="conditions" rows="4" placeholder="Asthma, Diabetes, etc."></textarea>
+
+    <button onclick="saveProfile()">Save Profile</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
