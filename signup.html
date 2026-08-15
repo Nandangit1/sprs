@@ -1,35 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <title>Sign Up - Smart Pill Reminder</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create an SPRS account to track your medication schedule.">
+  <meta name="theme-color" content="#0f766e">
+  <title>Create account · SPRS — Smart Pill Reminder System</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💊</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="auth-page">
+  <main class="auth-page">
     <div class="card auth-card">
-      <h1>Create Account</h1>
+      <div class="auth-head">
+        <span class="brand-mark" aria-hidden="true">💊</span>
+        <h1>Create your account</h1>
+        <p>Takes less than a minute</p>
+      </div>
 
-      <label>Username</label>
-      <input id="signupUser" placeholder="Choose username">
+      <form id="signupForm" novalidate>
+        <div class="field">
+          <label for="signupUser">Username</label>
+          <input type="text" id="signupUser" autocomplete="username" aria-describedby="signupUserError" required>
+          <span class="error-text" id="signupUserError" role="alert"></span>
+        </div>
 
-      <label>Password</label>
-      <input id="signupPass" type="password" placeholder="Choose password">
+        <div class="field">
+          <label for="signupEmail">Email</label>
+          <input type="email" id="signupEmail" autocomplete="email" aria-describedby="signupEmailError" required>
+          <span class="error-text" id="signupEmailError" role="alert"></span>
+        </div>
 
-      <label>Security question (for reset)</label>
-      <input id="signupQuestion" placeholder="e.g. Your favorite place?">
+        <div class="field">
+          <label for="signupPass">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="signupPass" autocomplete="new-password" aria-describedby="signupPassHint signupPassError" required>
+            <button type="button" class="toggle-pass" data-target="signupPass" aria-label="Show password">Show</button>
+          </div>
+          <span class="hint" id="signupPassHint">At least 8 characters, including a letter and a number.</span>
+          <span class="error-text" id="signupPassError" role="alert"></span>
+        </div>
 
-      <label>Answer</label>
-      <input id="signupAnswer" placeholder="Answer">
+        <div class="field">
+          <label for="signupConfirm">Confirm password</label>
+          <div class="password-wrap">
+            <input type="password" id="signupConfirm" autocomplete="new-password" aria-describedby="signupConfirmError" required>
+            <button type="button" class="toggle-pass" data-target="signupConfirm" aria-label="Show password">Show</button>
+          </div>
+          <span class="error-text" id="signupConfirmError" role="alert"></span>
+        </div>
 
-      <button onclick="signUp()">Sign Up</button>
+        <div class="field">
+          <label for="signupQuestion">Security question</label>
+          <select id="signupQuestion" aria-describedby="signupQuestionError" required>
+            <option value="">Choose a question…</option>
+            <option>What was the name of your first school?</option>
+            <option>What is your favourite place?</option>
+            <option>What was your childhood nickname?</option>
+            <option>What is the name of your first pet?</option>
+          </select>
+          <span class="error-text" id="signupQuestionError" role="alert"></span>
+        </div>
 
-      <div class="small-links">
-        <a href="login.html">Already have an account? Login</a>
+        <div class="field">
+          <label for="signupAnswer">Answer</label>
+          <input type="text" id="signupAnswer" autocomplete="off" aria-describedby="signupAnswerHint signupAnswerError" required>
+          <span class="hint" id="signupAnswerHint">Used to reset your password. Not case sensitive.</span>
+          <span class="error-text" id="signupAnswerError" role="alert"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
+      </form>
+
+      <div class="auth-links">
+        <a href="login.html">Already have an account? Sign in</a>
       </div>
     </div>
-  </div>
+  </main>
 
-  <script src="script.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/medicines.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    SPRSApp.initAuthPage();
+    document.getElementById('signupForm').addEventListener('submit', Auth.signUp);
+  </script>
 </body>
 </html>

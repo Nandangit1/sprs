@@ -1,37 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <title>Profile - Smart Pill Reminder</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Your SPRS profile and health notes.">
+  <meta name="theme-color" content="#0f766e">
+  <title>Profile · SPRS — Smart Pill Reminder System</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💊</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body onload="applySavedTheme(); loadProfile();">
-  <div class="navbar">
-    <div class="brand">💊 Smart Pill</div>
-    <div class="nav-actions">
-      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
-      <button class="plain-btn" onclick="gotoDashboard()">Dashboard</button>
-      <button class="plain-btn" onclick="logout()">Logout</button>
-    </div>
-  </div>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <div class="container">
-    <h2>User Profile</h2>
-    <label>Full name</label>
-    <input id="name" placeholder="Your name">
+  <header class="navbar">
+    <nav class="navbar-inner" aria-label="Main">
+      <span class="brand"><span class="brand-mark" aria-hidden="true">💊</span> SPRS</span>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+        <span aria-hidden="true">☰</span><span class="visually-hidden">Toggle navigation</span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Dashboard</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="profile.html" aria-current="page">Profile</a>
+        <button type="button" id="themeBtn" aria-label="Switch to dark theme">🌙</button>
+        <button type="button" id="logoutBtn">Log out</button>
+      </div>
+    </nav>
+  </header>
 
-    <label>Email</label>
-    <input id="email" placeholder="you@example.com">
+  <main id="main" class="container">
+    <h1>Your profile</h1>
+    <p class="muted">These details stay on this device and are never uploaded anywhere.</p>
 
-    <label>Age</label>
-    <input id="age" type="number">
+    <section class="card" style="max-width:620px; margin-top:24px" aria-labelledby="profileHeading">
+      <div class="card-header"><h2 id="profileHeading">Personal details</h2></div>
 
-    <label>Medical conditions / notes</label>
-    <textarea id="conditions" rows="4" placeholder="Asthma, Diabetes, etc."></textarea>
+      <form id="profileForm" novalidate>
+        <div class="field">
+          <label for="profileName">Full name</label>
+          <input type="text" id="profileName" autocomplete="name">
+        </div>
 
-    <button onclick="saveProfile()">Save Profile</button>
-  </div>
+        <div class="field">
+          <label for="profileEmail">Email</label>
+          <input type="email" id="profileEmail" autocomplete="email" aria-describedby="profileEmailError">
+          <span class="error-text" id="profileEmailError" role="alert"></span>
+        </div>
 
-  <script src="script.js"></script>
+        <div class="field">
+          <label for="profileAge">Age</label>
+          <input type="number" id="profileAge" min="0" max="120" inputmode="numeric" aria-describedby="profileAgeError">
+          <span class="error-text" id="profileAgeError" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="profileConditions">Medical conditions and notes</label>
+          <textarea id="profileConditions" rows="4" placeholder="e.g. Asthma, Type 2 diabetes, penicillin allergy"></textarea>
+          <span class="hint">Helpful context to keep alongside your medication list.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save profile</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/core.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/medicines.js"></script>
+  <script src="js/app.js"></script>
+  <script>SPRSApp.initProfile();</script>
 </body>
 </html>

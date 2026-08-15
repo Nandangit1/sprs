@@ -1,30 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <title>Login - Smart Pill Reminder</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in to SPRS — Smart Pill Reminder System.">
+  <meta name="theme-color" content="#0f766e">
+  <title>Sign in · SPRS — Smart Pill Reminder System</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💊</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="auth-page">
+  <main class="auth-page">
     <div class="card auth-card">
-      <h1>Smart Pill Reminder</h1>
+      <div class="auth-head">
+        <span class="brand-mark" aria-hidden="true">💊</span>
+        <h1>Sign in to SPRS</h1>
+        <p>Smart Pill Reminder System</p>
+      </div>
 
-      <label>Username</label>
-      <input id="loginUser" placeholder="Username">
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginUser">Username or email</label>
+          <input type="text" id="loginUser" autocomplete="username" aria-describedby="loginUserError" required>
+          <span class="error-text" id="loginUserError" role="alert"></span>
+        </div>
 
-      <label>Password</label>
-      <input id="loginPass" type="password" placeholder="Password">
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPass" autocomplete="current-password" aria-describedby="loginPassError" required>
+            <button type="button" class="toggle-pass" data-target="loginPass" aria-label="Show password">Show</button>
+          </div>
+          <span class="error-text" id="loginPassError" role="alert"></span>
+        </div>
 
-      <button onclick="login()">Login</button>
+        <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+      </form>
 
-      <div class="small-links">
-        <a href="signup.html">Create account</a>
+      <div class="auth-links">
+        <a href="signup.html">Create an account</a>
         <a href="reset.html">Forgot password?</a>
       </div>
     </div>
-  </div>
+  </main>
 
-  <script src="script.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/medicines.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    SPRSApp.initAuthPage();
+    document.getElementById('loginForm').addEventListener('submit', Auth.login);
+  </script>
 </body>
 </html>

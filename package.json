@@ -1,0 +1,16 @@
+{
+  "name": "sprs-smart-pill-reminder-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SPRS — a browser-based medication reminder system with scheduling, dose tracking and stock management.",
+  "license": "MIT",
+  "keywords": ["healthcare", "medication", "reminder", "javascript", "localstorage"],
+  "scripts": {
+    "//start": "Serves the app over http://localhost:3000. A real origin is required: the Web Crypto API used for password hashing is unavailable on file:// pages.",
+    "start": "npx --yes serve --listen 3000 .",
+    "//start:python": "Fallback if npx is unavailable.",
+    "start:python": "python -m http.server 3000",
+    "//test": "Runs the scheduling, validation, status and stock rules against the real browser modules.",
+    "test": "node --test tests/logic.test.js"
+  }
+}

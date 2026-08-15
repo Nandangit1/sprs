@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Your medication schedule for today and the week ahead.">
+  <meta name="theme-color" content="#0f766e">
+  <title>Schedule · SPRS — Smart Pill Reminder System</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💊</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="navbar">
+    <nav class="navbar-inner" aria-label="Main">
+      <span class="brand"><span class="brand-mark" aria-hidden="true">💊</span> SPRS</span>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+        <span aria-hidden="true">☰</span><span class="visually-hidden">Toggle navigation</span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Dashboard</a>
+        <a href="schedule.html" aria-current="page">Schedule</a>
+        <a href="profile.html">Profile</a>
+        <button type="button" id="themeBtn" aria-label="Switch to dark theme">🌙</button>
+        <button type="button" id="logoutBtn">Log out</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <h1>Medication schedule</h1>
+    <p class="muted">Mark each dose as taken or skipped. Doses left unmarked for more than an hour are recorded as missed.</p>
+
+    <div class="stack" style="margin-top:24px">
+      <section class="card" aria-labelledby="todayHeading">
+        <div class="card-header"><h2 id="todayHeading">Today</h2></div>
+        <ul class="dose-list" id="scheduleToday"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="weekHeading">
+        <div class="card-header"><h2 id="weekHeading">Rest of the week</h2></div>
+        <div id="scheduleWeek"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/core.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/medicines.js"></script>
+  <script src="js/app.js"></script>
+  <script>SPRSApp.initSchedule();</script>
+</body>
+</html>

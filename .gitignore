@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets — never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build and cache output
+dist/
+build/
+.cache/
+.parcel-cache/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp

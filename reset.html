@@ -1,30 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <title>Reset Password</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reset your SPRS password using your security question.">
+  <meta name="theme-color" content="#0f766e">
+  <title>Reset password · SPRS — Smart Pill Reminder System</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💊</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body onload="loadSecurityQuestion()">
-  <div class="auth-page">
+<body>
+  <main class="auth-page">
     <div class="card auth-card">
-      <h1>Reset Password</h1>
+      <div class="auth-head">
+        <span class="brand-mark" aria-hidden="true">💊</span>
+        <h1>Reset your password</h1>
+        <p>Answer your security question to set a new password</p>
+      </div>
 
-      <p id="securityQuestion" class="muted"></p>
-      <label>Answer</label>
-      <input id="resetAnswer" placeholder="Answer">
+      <form id="resetForm" novalidate>
+        <div class="field">
+          <label for="resetUser">Username or email</label>
+          <input type="text" id="resetUser" autocomplete="username" aria-describedby="resetUserError" required>
+          <span class="error-text" id="resetUserError" role="alert"></span>
+        </div>
 
-      <label>New Password</label>
-      <input id="newPass" type="password" placeholder="New password">
+        <button type="button" class="btn btn-secondary btn-block" id="findAccountBtn">Find my account</button>
 
-      <button onclick="resetPassword()">Reset Password</button>
+        <div id="resetStep2" hidden style="margin-top:20px">
+          <hr class="divider">
+          <p class="fieldset-legend" style="margin-bottom:4px">Security question</p>
+          <p class="muted" id="securityQuestion" style="margin-bottom:16px"></p>
 
-      <div class="small-links">
-        <a href="login.html">Back to Login</a>
+          <div class="field">
+            <label for="resetAnswer">Your answer</label>
+            <input type="text" id="resetAnswer" autocomplete="off" aria-describedby="resetAnswerError">
+            <span class="error-text" id="resetAnswerError" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="newPass">New password</label>
+            <div class="password-wrap">
+              <input type="password" id="newPass" autocomplete="new-password" aria-describedby="newPassHint newPassError">
+              <button type="button" class="toggle-pass" data-target="newPass" aria-label="Show password">Show</button>
+            </div>
+            <span class="hint" id="newPassHint">At least 8 characters, including a letter and a number.</span>
+            <span class="error-text" id="newPassError" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="newPassConfirm">Confirm new password</label>
+            <div class="password-wrap">
+              <input type="password" id="newPassConfirm" autocomplete="new-password" aria-describedby="newPassConfirmError">
+              <button type="button" class="toggle-pass" data-target="newPassConfirm" aria-label="Show password">Show</button>
+            </div>
+            <span class="error-text" id="newPassConfirmError" role="alert"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Reset password</button>
+        </div>
+      </form>
+
+      <div class="auth-links">
+        <a href="login.html">Back to sign in</a>
       </div>
     </div>
-  </div>
+  </main>
 
-  <script src="script.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/medicines.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    SPRSApp.initAuthPage();
+    document.getElementById('findAccountBtn').addEventListener('click', Auth.loadSecurityQuestion);
+    document.getElementById('resetForm').addEventListener('submit', Auth.resetPassword);
+  </script>
 </body>
 </html>

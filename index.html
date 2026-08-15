@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SPRS dashboard - track today's medication schedule, reminders and stock.">
+  <meta name="theme-color" content="#0f766e">
+  <title>Dashboard · SPRS — Smart Pill Reminder System</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💊</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="navbar">
+    <nav class="navbar-inner" aria-label="Main">
+      <span class="brand"><span class="brand-mark" aria-hidden="true">💊</span> SPRS</span>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+        <span aria-hidden="true">☰</span><span class="visually-hidden">Toggle navigation</span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" aria-current="page">Dashboard</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="profile.html">Profile</a>
+        <button type="button" id="themeBtn" aria-label="Switch to dark theme">🌙</button>
+        <button type="button" id="logoutBtn">Log out</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <h1>Welcome back, <span id="greetingName">there</span></h1>
+    <p class="muted">Here is your medication overview for today.</p>
+
+    <!-- Summary tiles -->
+    <section aria-labelledby="overviewHeading" class="stack">
+      <h2 id="overviewHeading" class="visually-hidden">Overview</h2>
+      <div class="stats">
+        <div class="stat stat-accent-teal">
+          <div class="stat-value" id="statActive">0</div>
+          <div class="stat-label">Active medicines</div>
+        </div>
+        <div class="stat stat-accent-info">
+          <div class="stat-value" id="statTaken">0 / 0</div>
+          <div class="stat-label">Doses taken today</div>
+        </div>
+        <div class="stat stat-accent-danger">
+          <div class="stat-value" id="statMissed">0</div>
+          <div class="stat-label">Missed today</div>
+        </div>
+        <div class="stat stat-accent-warn">
+          <div class="stat-value" id="statLow">0</div>
+          <div class="stat-label">Low / out of stock</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="statNext">—</div>
+          <div class="stat-label" id="statNextLabel">Next reminder</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2" style="margin-top:24px">
+      <!-- Medicine form -->
+      <section class="card" aria-labelledby="medFormTitle">
+        <div class="card-header">
+          <h2 id="medFormTitle">Add medicine</h2>
+          <span id="notifyNotice"></span>
+        </div>
+
+        <form id="medForm" novalidate>
+          <div class="field">
+            <label for="medName">Medicine name <span aria-hidden="true">*</span></label>
+            <input type="text" id="medName" name="medName" placeholder="e.g. Paracetamol"
+                   autocomplete="off" aria-describedby="medNameError" required>
+            <span class="error-text" id="medNameError" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="medDosage">Dosage</label>
+            <input type="text" id="medDosage" name="medDosage" placeholder="e.g. 500 mg, 1 tablet" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="medInstructions">Instructions</label>
+            <input type="text" id="medInstructions" name="medInstructions" placeholder="e.g. After food" autocomplete="off">
+          </div>
+
+          <fieldset>
+            <legend class="fieldset-legend">Days of the week <span aria-hidden="true">*</span></legend>
+            <div class="days-row" role="group" aria-describedby="medDaysError">
+              <button type="button" class="day-toggle" data-day="mon" aria-pressed="false">Mon</button>
+              <button type="button" class="day-toggle" data-day="tue" aria-pressed="false">Tue</button>
+              <button type="button" class="day-toggle" data-day="wed" aria-pressed="false">Wed</button>
+              <button type="button" class="day-toggle" data-day="thu" aria-pressed="false">Thu</button>
+              <button type="button" class="day-toggle" data-day="fri" aria-pressed="false">Fri</button>
+              <button type="button" class="day-toggle" data-day="sat" aria-pressed="false">Sat</button>
+              <button type="button" class="day-toggle" data-day="sun" aria-pressed="false">Sun</button>
+            </div>
+            <span class="error-text" id="medDaysError" role="alert"></span>
+          </fieldset>
+
+          <fieldset>
+            <legend class="fieldset-legend">Reminder times <span aria-hidden="true">*</span></legend>
+            <p class="hint" style="margin-top:0">Add as many times per day as the medicine needs.</p>
+            <div class="time-grid">
+              <div>
+                <label for="medHour" class="visually-hidden">Hour</label>
+                <input type="number" id="medHour" min="1" max="12" placeholder="hh" inputmode="numeric">
+              </div>
+              <div>
+                <label for="medMinute" class="visually-hidden">Minute</label>
+                <input type="number" id="medMinute" min="0" max="59" placeholder="mm" inputmode="numeric">
+              </div>
+              <div>
+                <label for="medPeriod" class="visually-hidden">AM or PM</label>
+                <select id="medPeriod">
+                  <option value="AM">AM</option>
+                  <option value="PM">PM</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-secondary" id="addTimeBtn">Add time</button>
+            </div>
+            <div class="chips" id="timesList"></div>
+            <span class="error-text" id="medTimesError" role="alert"></span>
+            <span class="visually-hidden" id="medTimes" tabindex="-1"></span>
+          </fieldset>
+
+          <div class="time-grid" style="grid-template-columns:1fr 1fr">
+            <div class="field">
+              <label for="medStart">Start date <span aria-hidden="true">*</span></label>
+              <input type="date" id="medStart" aria-describedby="medStartError">
+              <span class="error-text" id="medStartError" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="medEnd">End date</label>
+              <input type="date" id="medEnd" aria-describedby="medEndError">
+              <span class="error-text" id="medEndError" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="time-grid" style="grid-template-columns:1fr 1fr">
+            <div class="field">
+              <label for="medQty">Quantity in stock</label>
+              <input type="number" id="medQty" min="0" value="0" inputmode="numeric" aria-describedby="medQtyError medQtyHint">
+              <span class="hint" id="medQtyHint">Set 0 to skip stock tracking.</span>
+              <span class="error-text" id="medQtyError" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="medNotify">Reminder type</label>
+              <select id="medNotify">
+                <option value="both">Popup and sound</option>
+                <option value="popup">Popup only</option>
+                <option value="sound">Sound only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="medNotes">Notes</label>
+            <textarea id="medNotes" rows="2" placeholder="Anything else worth remembering"></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary" id="medSubmit">Save medicine</button>
+            <button type="button" class="btn btn-secondary" id="medCancel" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Today, upcoming, activity -->
+      <div class="stack">
+        <section class="card" aria-labelledby="todayHeading">
+          <div class="card-header"><h2 id="todayHeading">Today's doses</h2></div>
+          <ul class="dose-list" id="todayList"></ul>
+        </section>
+
+        <section class="card" aria-labelledby="upcomingHeading">
+          <div class="card-header"><h2 id="upcomingHeading">Upcoming reminders</h2></div>
+          <ul class="dose-list" id="upcomingList"></ul>
+        </section>
+
+        <section class="card" aria-labelledby="activityHeading">
+          <div class="card-header"><h2 id="activityHeading">Recent activity</h2></div>
+          <ul class="dose-list" id="activityList"></ul>
+        </section>
+
+        <section class="card" aria-labelledby="toolsHeading">
+          <div class="card-header">
+            <h2 id="toolsHeading">Quick actions</h2>
+            <span id="storeStatus"></span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="findStoresBtn">Find nearby pharmacies</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">Export CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="printBtn">Print list</button>
+          </div>
+          <p class="hint" style="margin-top:10px">Your location is used once to open a map search and is never stored.</p>
+        </section>
+      </div>
+    </div>
+
+    <!-- Medicine library -->
+    <section class="card" aria-labelledby="libraryHeading" style="margin-top:24px">
+      <div class="card-header">
+        <h2 id="libraryHeading">My medicines</h2>
+        <span class="muted" id="medCount">0 medicines</span>
+      </div>
+
+      <div class="toolbar">
+        <label for="medSearch" class="visually-hidden">Search medicines</label>
+        <input type="search" id="medSearch" placeholder="Search by name, dosage or notes">
+        <label for="stockFilter" class="visually-hidden">Filter by stock level</label>
+        <select id="stockFilter">
+          <option value="all">All stock levels</option>
+          <option value="ok">In stock</option>
+          <option value="low">Low stock</option>
+          <option value="out">Out of stock</option>
+          <option value="none">Not tracked</option>
+        </select>
+      </div>
+
+      <ul class="med-list" id="medList"></ul>
+    </section>
+  </main>
+
+  <div class="reminder-banner" id="reminderBanner" role="alertdialog" aria-live="assertive" hidden></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/medicines.js"></script>
+  <script src="js/app.js"></script>
+  <script>SPRSApp.initDashboard();</script>
+</body>
+</html>
